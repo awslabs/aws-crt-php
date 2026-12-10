@@ -21,7 +21,11 @@ abstract class NativeResource {
             self::$crt = new CRT();
         }
 
-        self::$resources[spl_object_hash($this)] = 1;
+        self::$resources[self::objectKey($this)] = 1;
+    }
+
+    private static function objectKey($object) {
+        return function_exists('spl_object_id') ? spl_object_id($object) : spl_object_hash($object);
     }
 
     protected function acquire($handle) {
@@ -37,6 +41,6 @@ abstract class NativeResource {
     function __destruct() {
         // Should have been destroyed and released by derived resource
         assert($this->native == null);
-        unset(self::$resources[spl_object_hash($this)]);
+        unset(self::$resources[self::objectKey($this)]);
     }
 }
