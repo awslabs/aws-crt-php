@@ -51,10 +51,11 @@ jobs:
       matrix:
         version:
           - "5.6"
-          - "7.0"
-          - "7.1"
-          - "7.2"
-          - "7.3"
+          # PHP 7.0-7.3 fail in phpize's generated ./configure on Ubuntu 26.04, so they are disabled for now.
+          # - "7.0"
+          # - "7.1"
+          # - "7.2"
+          # - "7.3"
           - "7.4"
           - "8.0"
           - "8.1"
