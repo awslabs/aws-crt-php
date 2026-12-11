@@ -1,0 +1,5 @@
+# Code owners for aws-crt-php.
+# See https://docs.github.com/articles/about-code-owners
+#
+# Owned by the AWS Common Runtime (CRT) team.
+* @awslabs/sync-team-aws-sdks-common-runtime
