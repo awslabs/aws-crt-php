@@ -16,7 +16,8 @@ env:
 jobs:
   php-5_5-linux-x64:
     name: php-linux-x64 (5.5)
-    runs-on: ubuntu-latest
+    # Ubuntu 26.04's CMake 4 rejects the pinned aws-lc, so stay on 24.04.
+    runs-on: ubuntu-24.04
     steps:
     - name: Setup PHP with Xdebug
       uses: shivammathur/setup-php@v2
@@ -45,7 +46,8 @@ jobs:
         ./dev-scripts/run_tests.sh
 
   php-linux-x64:
-    runs-on: ubuntu-latest
+    # PHP 7.0-7.3 fail in phpize's generated ./configure on Ubuntu 26.04, so stay on 24.04.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
